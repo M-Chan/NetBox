@@ -12,7 +12,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 description = "Testing the NetBox api"
-dependencies = [] # Add project dependencies here, e.g. ["click", "numpy"]
+dependencies = [
+    "pynetbox>=7.8.0",
+] # Add project dependencies here, e.g. ["click", "numpy"]
 dynamic = ["version"]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
