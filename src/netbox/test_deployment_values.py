@@ -18,8 +18,6 @@ today = datetime.date.today()
 
 def check_if_expiring_soon(expiry_date):
     expiry_date = datetime.datetime.strptime(expiry_date, "%Y-%m-%d").date()
-    print(type(today), " ", today)
-    print(type(expiry_date), " ", expiry_date)
 
     time_diff = int((expiry_date - today).days)
     print(f"Expiring in {time_diff} days")
@@ -36,7 +34,7 @@ def main():
         #     print(device.serial)
         # print(device.name)
         device_expiry = device.custom_fields["warranty_expiration"]
-        print(type(device_expiry))
+        print(device_expiry)
         if device_expiry:
             check_if_expiring_soon(device_expiry)
 
