@@ -32,17 +32,15 @@ def main():
     devices = list(nb.dcim.devices.all())
     no_of_devices = nb.dcim.devices.count()
 
-    # for device in devices:
-    #     print(device.serial)
-    # print(device.name)
-    # print(device.custom_fields["warranty_expiration"])
+    for device in devices:
+        #     print(device.serial)
+        # print(device.name)
+        device_expiry = device.custom_fields["warranty_expiration"]
+        print(type(device_expiry))
+        if device_expiry:
+            check_if_expiring_soon(device_expiry)
 
     print(f"No. of devices: {no_of_devices}")
-
-    print(devices[0].custom_fields["warranty_expiration"])
-
-    check_if_expiring_soon(devices[0].custom_fields["warranty_expiration"])
-    check_if_expiring_soon(devices[1].custom_fields["warranty_expiration"])
 
 
 if __name__ == "__main__":
